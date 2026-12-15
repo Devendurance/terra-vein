@@ -2076,6 +2076,7 @@ async function runLoadingSequence(after) {
 }
 async function boot() {
   resize();
+  fadePulse(); // reveal the loading screen immediately — never strand the player on black
   wireHoverSfx(document);
   buildHearts();
   // peek world for title attract background (regenerated properly on New/Continue)

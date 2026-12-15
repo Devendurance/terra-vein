@@ -322,6 +322,17 @@ body.touch.playing #touch-ui{display:block}
 
 <div id="fade"></div>
 
+<script>
+/* Boot guard: if the module dies (e.g. WebGL2 unavailable), fail LOUD not black. */
+window.addEventListener('error', function (e) {
+  try {
+    var f = document.getElementById('fade'); if (f) f.classList.add('clear');
+    var t = document.getElementById('load-tip');
+    if (t) t.textContent = '⚠ Boot error: ' + (e.message || 'failed to start') + ' — TERRAVEIN needs JavaScript + WebGL2. Try a recent Chrome / Firefox / Edge with hardware acceleration enabled.';
+    var ps = document.getElementById('press-start'); if (ps) ps.classList.add('hidden');
+  } catch (_) {}
+}, true);
+</script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
 <script type="module" src="./src/main.js"></script>
 </body>
