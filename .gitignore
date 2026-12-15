@@ -1,0 +1,7 @@
+node_modules/
+shots/
+ref-video/
+.t0
+*.log
+.DS_Store
+.env*
